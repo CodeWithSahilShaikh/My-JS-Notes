@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: Arial, sans-serif;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            margin: 5px;
+            padding: 8px;
+            width: 200px;
+        }
+        input[type="submit"] {
+            padding: 8px 16px;
+            cursor: pointer;
+        }
+        main {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .card {
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 16px;
+            width: 250px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .profile img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+        .card h3 {
+            margin: 10px 0 5px;
+        }
+        .card h5 {
+            margin: 5px 0;
+            color: #555;
+        }
+        .card p {
+            font-size: 14px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <form id="main">
+            <input type="text" placeholder="profile pic">
+            <input type="text" placeholder="Name">
+            <input type="text" placeholder="occupation">
+            <input type="text" placeholder="info">
+            <input type="submit" value="Add Card">
+        </form>
+    </div>
+    <main></main>
+
+    <script>
+        let form = document.querySelector("form");
+        let input = document.querySelectorAll("input");
+        let main = document.querySelector("main");
+
+        form.addEventListener("submit", function(dets) {
+            dets.preventDefault();
+            
+
+            let card = document.createElement("div");
+            card.classList.add("card");
+
+            let profile = document.createElement("div");
+            profile.classList.add("profile");
+            
+            let img = document.createElement("img");
+            img.setAttribute("src", input[0].value);
+           
+            let h3= document.createElement("h3");
+            h3.textContent = input[1].value;
+
+            let h5 = document.createElement("h5");
+            h5.textContent = input[2].value;
+
+            let p = document.createElement("p");
+            p.textContent = input[3].value;
+
+            profile.appendChild(img);
+            card.appendChild(profile);
+
+            card.appendChild(h3);
+            card.appendChild(h5);
+            card.appendChild(p);
+
+            main.appendChild(card);
+
+            input.forEach(function(inp) {
+                if (inp.type !=="submit") {
+                    inp.value = "";
+                }
+            });
+        });
+    </script>
+</body>
+</html>

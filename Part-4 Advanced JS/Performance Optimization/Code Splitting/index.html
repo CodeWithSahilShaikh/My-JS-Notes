@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>Code Splitting with Dynamic Import</h1>
+    <button id="btn">Click to load Heavy Module</button>
+    <script type="Module" src="script.js"></script> <!-- Kuch bhi import krne ke liye type="Module" krna jruri hai -->
+    <!-- ❌<script src="heavy.js"></script>❌   (Ham aise nhi kr skte kyuki aise krne pr pura code ek sath load ho jayegaa jo hm nhi chahte, ham chahte hai jb hme iski jrurt ho tb load kre ise)-->
+</body>
+
+</html>
